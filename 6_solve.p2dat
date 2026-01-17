@@ -1,0 +1,38 @@
+new
+
+res Sifu.p2sav
+call measure_side.p2dat
+call measure_shoulder.p2dat
+call measure_top.p2dat
+
+
+wall servo activate off vmax [vmaxServo] range list 1
+wall servo activate off vmax [vmaxServo] range list 2
+wall servo activate off vmax [vmaxServo] range list 3
+wall servo activate off vmax [vmaxServo] range list 4
+set fish callback -1.1 remove @WallServoVertical
+set fish callback -1.0 remove @WallServoHorizontal
+wall attribute velocity multiply 0.0
+ball free x y range group 'maogan'
+;contact property pb_ten 6e6 pb_coh 5.5e6 pb_fa 30.0  range group 'maogan' not
+ball attribute displacement multiply 0.0 rotation multiply 0.0
+ball attribute velocity multiply 0.0 spin multiply 0.0
+call Fracture.p2fis
+@track_init
+
+wall delete walls range id 5
+
+cycle 100
+history id 6 @crack_num
+history id 7 @crack_tension_num
+history id 8 @crack_shear_num
+
+set energy on
+hist id 10  mechanical energy estrain
+hist id 11  mechanical energy epbstrain
+hist id 12  mechanical energy ekinetic
+hist id 13  mechanical energy eslip
+
+solve aratio 1e-5 max_cycle 7000000
+save NonDZ
+;call 3-ucs1.p2dat

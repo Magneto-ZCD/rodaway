@@ -1,0 +1,30 @@
+new  ;Create unbonded sample
+
+domain extent -30 30 -30 30 condition destroy  ;Set the domain extent
+
+;linear model 
+cmat default model linear method deform emod 3.0e9 kratio 1.25  
+cmat default property dp_nratio 0.5  
+
+wall create vertices -15,-9 -15,23 id 4   ;left wall
+wall create vertices -16,22  16,22 id 3  ;top  wall
+wall create vertices  15,-9 15,23 id 2  ;right wall
+wall create vertices -16,-8  16,-8 id 1    ;bottom wall
+geometry import 'road.dxf' nomerge
+wall import geometry 'road' nothrow id 5
+
+set random 10001  ;random
+
+ball distribute group 'ball_tianchong' porosity 0.15 radius 0.03 0.05 box -15 15 -8 22
+ball attribute density 2500 damp 0.7
+set timestep scale 
+cycle 2000 calm 10
+set timestep auto
+solve aratio 1e-5
+
+ball group road range geometry 'road' count odd
+ball delete range group 'road'
+
+solve aratio 1e-5
+save Model
+call 2_maogan.p2dat

@@ -1,0 +1,12 @@
+new
+res MG_Model.p2sav
+
+geometry set 'strata'
+call 'strata.p2dat'
+ball group 'strata' range group 'ball_tianchong' geometry 'strata' count odd
+ball group 'rock' range group 'ball_tianchong'
+
+solve aratio 1e-5
+
+save GEOModel
+call 4_CSFZ.p2dat

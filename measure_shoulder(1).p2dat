@@ -1,0 +1,114 @@
+
+measure create id 520001 x -1.8685 y 3.7979 radius 0.2;
+[m520001 = measure.find(520001)]
+[ddx520001=-1.8685]
+[ddy520001=3.7979]
+define yinglixx520001
+    yinglixx520001 = measure.stress.xx(m520001) 
+end
+define yingliyy520001
+    yingliyy520001 = measure.stress.yy(m520001) 
+end
+define dispxx520001
+    dispxx520001=measure.pos.x(m520001)-ddx520001
+end
+define dispyy520001
+    dispyy520001=measure.pos.y(m520001)-ddy520001
+end
+hist id 5200011 @yinglixx520001
+hist id 5200012 @yingliyy520001
+hist id 5200013 @dispxx520001
+hist id 5200014 @dispyy520001
+
+
+
+measure create id 520003 x -3.3282 y 5.8274 radius 0.2;
+[m520003 = measure.find(520003)]
+[ddx520003=-3.3282]
+[ddy520003=5.8274]
+define yinglixx520003
+    yinglixx520003 = measure.stress.xx(m520003) 
+end
+define yingliyy520003
+    yingliyy520003 = measure.stress.yy(m520003) 
+end
+define dispxx520003
+    dispxx520003=measure.pos.x(m520003)-ddx520003
+end
+define dispyy520003
+    dispyy520003=measure.pos.y(m520003)-ddy520003
+end
+hist id 5200031 @yinglixx520003
+hist id 5200032 @yingliyy520003
+hist id 5200033 @dispxx520003
+hist id 5200034 @dispyy520003
+
+
+
+measure create id 520005 x -4.7879 y 7.857 radius 0.2;
+[m520005 = measure.find(520005)]
+[ddx520005=-4.7879]
+[ddy520005=7.857]
+define yinglixx520005
+    yinglixx520005 = measure.stress.xx(m520005) 
+end
+define yingliyy520005
+    yingliyy520005 = measure.stress.yy(m520005) 
+end
+define dispxx520005
+    dispxx520005=measure.pos.x(m520005)-ddx520005
+end
+define dispyy520005
+    dispyy520005=measure.pos.y(m520005)-ddy520005
+end
+hist id 5200051 @yinglixx520005
+hist id 5200052 @yingliyy520005
+hist id 5200053 @dispxx520005
+hist id 5200054 @dispyy520005
+
+
+
+measure create id 520007 x -6.2477 y 9.8866 radius 0.2;
+[m520007 = measure.find(520007)]
+[ddx520007=-6.2477]
+[ddy520007=9.8866]
+define yinglixx520007
+    yinglixx520007 = measure.stress.xx(m520007) 
+end
+define yingliyy520007
+    yingliyy520007 = measure.stress.yy(m520007) 
+end
+define dispxx520007
+    dispxx520007=measure.pos.x(m520007)-ddx520007
+end
+define dispyy520007
+    dispyy520007=measure.pos.y(m520007)-ddy520007
+end
+hist id 5200071 @yinglixx520007
+hist id 5200072 @yingliyy520007
+hist id 5200073 @dispxx520007
+hist id 5200074 @dispyy520007
+
+
+
+measure create id 520009 x -7.7074 y 11.9161 radius 0.2;
+[m520009 = measure.find(520009)]
+[ddx520009=-7.7074]
+[ddy520009=11.9161]
+define yinglixx520009
+    yinglixx520009 = measure.stress.xx(m520009) 
+end
+define yingliyy520009
+    yingliyy520009 = measure.stress.yy(m520009) 
+end
+define dispxx520009
+    dispxx520009=measure.pos.x(m520009)-ddx520009
+end
+define dispyy520009
+    dispyy520009=measure.pos.y(m520009)-ddy520009
+end
+hist id 5200091 @yinglixx520009
+hist id 5200092 @yingliyy520009
+hist id 5200093 @dispxx520009
+hist id 5200094 @dispyy520009
+

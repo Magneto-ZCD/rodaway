@@ -1,0 +1,102 @@
+new
+res CSFZ.p2sav
+ball attribute displacement multiply 0.0 rotation multiply 0.0
+ball attribute velocity multiply 0.0 spin multiply 0.0
+calm
+[stressAxialReq  = 38e6]
+[stressRadialReq = 22e6]
+def GetWallPointer
+    wp1 = wall.find(1)
+    wp2 = wall.find(2)
+    wp3 = wall.find(3)
+    wp4 = wall.find(4)
+end
+@GetWallPointer
+
+def widthVesselCur
+    widthVesselCur = wall.pos.x(wp2) - wall.pos.x(wp4)
+end
+
+def heightVesselCur
+    heightVesselCur = wall.pos.y(wp3) - wall.pos.y(wp1)
+end
+
+[widthVessel0  = widthVesselCur]
+[heightVessel0 = heightVesselCur]
+
+
+[stressTol = 1e-3]
+[vmaxServo = 0.5]
+wall servo activate off vmax [vmaxServo] range list 1
+wall servo activate on vmax [vmaxServo] range list 2
+wall servo activate on vmax [vmaxServo] range list 3
+wall servo activate on vmax [vmaxServo] range list 4
+def WallServoVertical
+    wall.servo.force.y(wp1) =  stressAxialReq * widthVesselCur
+    wall.servo.force.y(wp3) = -stressAxialReq * widthVesselCur
+end
+def WallServoHorizontal
+    wall.servo.force.x(wp4) =  stressRadialReq * heightVesselCur
+    wall.servo.force.x(wp2) = -stressRadialReq * heightVesselCur
+end
+set fish callback -1.1 @WallServoVertical
+set fish callback -1.0 @WallServoHorizontal
+
+def stressAxialCur
+    stressAxialCur = 0.5 * (wall.force.contact.y(wp3) - wall.force.contact.y(wp1)) / widthVesselCur
+end
+
+def stressRadialCur
+    stressRadialCur = 0.5 * (wall.force.contact.x(wp2) - wall.force.contact.x(wp4)) / heightVesselCur
+end
+
+def stressAxialCurTol
+    stressAxialCurTol = math.abs(stressAxialCur - math.abs(stressAxialReq)) / math.abs(stressAxialReq)
+end
+
+def stressRadialCurTol
+    stressRadialCurTol = math.abs(stressRadialCur - math.abs(stressRadialReq)) / math.abs(stressRadialReq)
+end
+
+def strainAxialCur
+    strainAxialCur = (wall.disp.y(wp3) - wall.disp.y(wp1)) / heightVessel0
+end
+
+def strainRadialCur
+    strainRadialCur = (wall.disp.x(wp2) - wall.disp.x(wp4)) / widthVessel0
+end
+
+
+def aratioSolve
+    aratioSolve = mech.solve('aratio')
+end
+
+def haltFish
+    haltFish = false
+    if stressAxialCurTol < stressTol then
+        if stressRadialCurTol < stressTol then
+            if aratioSolve < aratioSolveReq then
+                haltFish = true
+            endif
+        endif
+    endif
+end
+
+set display fish @aratioSolve
+
+set mech age 0.0
+def timeReal
+    timeReal = mech.age
+end
+history id 1 @timeReal
+history id 2 @strainRadialCur
+history id 3 @strainAxialCur
+history id 4 @stressRadialCur
+history id 5 @stressAxialCur
+
+[aratioSolveReq = 1e-3]
+solve fishhalt @haltFish max_cycle 4000000
+save Sifu
+
+
+call 6_solve.p2dat

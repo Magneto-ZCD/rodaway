@@ -1,0 +1,91 @@
+new
+res GEOModel.p2sav
+
+ball attribute displacement multiply 0.0 rotation multiply 0.0
+ball attribute velocity multiply 0.0 spin multiply 0.0
+
+cmat default model linear method deform emod 1.5e9 kratio 1.25  
+cmat default property dp_nratio 0.5  
+contact model linearpbond range contact type ball-ball
+contact method bond gap 2.5e-3
+
+
+
+define assign_contact_group
+    num_maogan=0
+    num_rock=0
+    num_strata=0
+    num_total=0
+    num_111=0
+    loop foreach local cp contact.list
+        if type.pointer(cp) = 'ball-ball' then  
+           s = contact.model(cp) 
+           if s ='linearpbond' then
+              num_total=num_total+1
+              bp1=contact.end1(cp)
+              bp2=contact.end2(cp)
+              bp3=contact.end2(cp)
+              sss111=ball.group(bp1)
+              sss222=ball.group(bp2)  
+              sss333=ball.group(bp3)  
+              if sss111 = 'maogan' then
+                  contact.group(cp)='pbond_maogan'
+                  num_maogan=num_maogan+1
+              endif
+              if sss222 = 'rock' then
+                  contact.group(cp)='pbond_rock'
+                  num_rock=num_rock+1
+              endif              
+              if sss333 = 'strata' then         
+                     contact.group(cp)='pbond_strata'
+                     num_strata= num_strata+1  
+              endif 
+            if sss111 = 'maogan' then
+              if sss111 # sss222 then
+                  num_111= num_111+1  
+                  contact.group(cp)='jiemian'
+              endif
+              if sss111 # sss333 then
+                  num_111= num_111+1  
+                  contact.group(cp)='jiemian'
+              endif
+            endif
+           endif
+        endif        
+    endloop
+    num=contact.num('ball-ball')
+    rat333=(num_rock+num_maogan)/float(num)
+end
+@assign_contact_group
+
+contact groupbehavior contact
+
+ball attribute density 2200 range  group 'rock'
+contact method deform emod 1.0e9 krat 1.25  range  group 'pbond_rock'
+contact method pb_deform emod 1.0e9 krat 1.25 range  group 'pbond_rock'
+contact property pb_rmul 1.1 pb_mcf 0.5 lin_mode 1 pb_ten 10.0e6 pb_coh 5.0e6 pb_fa 32.0 fric 0.70 range  group 'pbond_rock'
+
+ball attribute density 1500 range  group 'strata'
+contact method deform emod 0.4e9 krat 1.25  range  group 'pbond_strata'
+contact method pb_deform emod 0.4e9 krat 1.25 range  group 'pbond_strata'
+contact property pb_rmul 1.1 pb_mcf 0.5 lin_mode 1 pb_ten 4.0e6 pb_coh 2.0e6 pb_fa 26.0 fric 0.60 range  group 'pbond_strata'
+
+ball attribute density 7850 damp 0.7 range  group 'maogan'
+contact method deform emod 3000e9 krat 1.25 range  group 'pbond_maogan'
+contact method pb_deform emod 3000e9 krat 1.25 range  group 'pbond_maogan'
+contact property pb_rmul 1.1 pb_mcf 0.5 lin_mode 1 pb_ten 3500e6 pb_coh 2000e6 pb_fa 40.0 fric 0.85 range  group 'pbond_maogan'
+
+contact method pb_deform emod 60e9 krat 1.25 range  group 'jiemian'
+contact property pb_rmul 1.1 pb_mcf 0.5 lin_mode 1 pb_ten 60e6 pb_coh 30e6 pb_fa 36.0 fric 0.80 range  group  'jiemian'
+
+contact property lin_force 0.0 0.0 lin_mode 1
+ball attribute contactforce multiply 0.0 contactmoment multiply 0.0
+cycle 1
+;ball free x y range group 'maogan'
+solve aratio 1e-5
+;save FZ_Model
+;call measure_side.p2dat
+;call measure_shoulder.p2dat
+;call measure_top.p2dat
+save CSFZ
+call 5_diyingli.p2dat

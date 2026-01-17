@@ -1,0 +1,112 @@
+new
+res Model.p2sav
+ball attribute displacement multiply 0.0 rotation multiply 0.0
+ball attribute velocity multiply 0.0 spin multiply 0.0
+[num_ball=100]
+[id_ball_wall=100000000]
+[id_ball_wall0=id_ball_wall+1]
+def ball_wall(x0,y0,x1,y1,nflag,sss)   
+   vx=x1-x0
+   vy=y1-y0
+   dd=math.sqrt(vx^2+vy^2+vz^2)
+   vx=vx/dd
+   vy=vy/dd
+   dj=dd/(num_ball+1)
+   loop n (1,num_ball)
+       id_ball_wall=id_ball_wall+1
+       r_p=dj/2.0*1.01
+       x_p=x0+n*dj*vx+r_p*math.sgn(nflag)
+       y_p=y0+n*dj*vy+r_p*math.sgn(nflag)
+       command
+         ball create id [id_ball_wall] x [x_p] y [y_p]  radius [r_p] group [sss]
+       endcommand
+   endloop
+end
+[id_ball_wall=100000000]
+@ball_wall(-2.9,0.15,-5.3148,-0.4970,195,'maogan')
+
+[id_ball_wall=300000000]
+@ball_wall(-2.9,0.95,-5.4,0.95,180,'maogan')
+
+[id_ball_wall=500000000]
+@ball_wall(-2.8059,1.9327,-5.2248,2.5643,165,'maogan')
+
+[id_ball_wall=700000000]
+@ball_wall(-2.4990,2.6715,-4.6532,3.9399,150,'maogan')
+
+[id_ball_wall=900000000]
+@ball_wall(-2.0018,3.2982,-3.7276,5.1071,134,'maogan')
+
+[id_ball_wall=1100000000]
+@ball_wall(-1.3524,3.7654,-2.5182,5.9769,118,'maogan')
+
+[id_ball_wall=1300000000]
+@ball_wall(-0.6000,4.0373,-1.1172,6.4832,102,'maogan')
+
+[id_ball_wall=1500000000]
+@ball_wall(2.9,0.15,5.3148,-0.4970,-15,'maogan')
+
+[id_ball_wall=1700000000]
+@ball_wall(2.9,0.95,5.4,0.95,0,'maogan')
+
+[id_ball_wall=1900000000]
+@ball_wall(2.8059,1.9327,5.2248,2.5643,15,'maogan')
+
+[id_ball_wall=2100000000]
+@ball_wall(2.0018,3.2982,3.7276,5.1071,30,'maogan')
+
+[id_ball_wall=2300000000]
+@ball_wall(2.4990,2.6715,4.6532,3.9399,46,'maogan')
+
+[id_ball_wall=25000000000]
+@ball_wall(1.3524,3.7654,2.5182,5.9769,62,'maogan')
+
+[id_ball_wall=2700000000]
+@ball_wall(0.6000,4.0373,1.1172,6.4832,78,'maogan')
+
+
+;帮锚索
+[num_ball=248]
+[id_ball_wall=290000000]
+@ball_wall(-2.9,0.3,-9.1,0.3,180,'maogan')
+
+[id_ball_wall=310000000]
+@ball_wall(-2.9,1.2,-9.1,1.2,180,'maogan')
+
+[id_ball_wall=330000000]
+@ball_wall(2.9,0.3,9.1,0.3,0,'maogan')
+
+[id_ball_wall=350000000]
+@ball_wall(2.9,1.2,9.1,1.2,0,'maogan')
+
+;顶锚索
+[num_ball=368]
+[id_ball_wall=370000000]
+@ball_wall(-2.7524,2.1133,-11.4843,5.0107,162,'maogan')
+
+[id_ball_wall=3900000000]
+@ball_wall(2.7524,2.1133,11.4843,5.0107,18,'maogan')
+
+[id_ball_wall=410000000]
+@ball_wall(-2.1470,3.1494,-8.9584,9.3337,138,'maogan')
+
+[id_ball_wall=4300000000]
+@ball_wall(2.1470,3.1494,8.9584,9.3337,42,'maogan')
+
+[id_ball_wall=4500000000]
+@ball_wall(-1.1740,3.8517,-4.8986,12.2641,114,'maogan')
+
+[id_ball_wall=4700000000]
+@ball_wall(1.1740,3.8517,4.8986,12.2641,66,'maogan')
+
+[id_ball_wall=4900000000]
+@ball_wall(0.0000,4.1000,0.0000,13.3000,90,'maogan')
+
+
+ball attribute density 7800 damp 0.1 range group 'maogan'
+ball fix x y range group 'maogan'
+set grav 0 -9.8
+solve aratio 1e-5
+
+save MG_Model
+call 3_fenceng.p2dat
